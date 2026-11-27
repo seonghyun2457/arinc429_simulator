@@ -1,0 +1,3 @@
+[submodule "external/QmlFlightInstruments_Qt6"]
+	path = external/QmlFlightInstruments_Qt6
+	url = https://github.com/seonghyun2457/QmlFlightInstruments_Qt6.git
