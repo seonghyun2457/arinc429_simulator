@@ -1,5 +1,4 @@
-#ifndef ARINC429_H
-#define ARINC429_H
+#pragma once
 
 class Arinc429 final
 {
@@ -15,5 +14,3 @@ public:
 
     void decode();
 };
-
-#endif // ARINC429_H

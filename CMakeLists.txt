@@ -13,6 +13,14 @@ qt_standard_project_setup(REQUIRES 6.10)
 # Load a standard CMake module
 include(GNUInstallDirs)
 
+# Put every QML module (yours and QmlFlightInstruments) in one folder
+set(QT_QML_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml)
+
+# Tell Qt Creator's code checker to look there
+set(QML_IMPORT_PATH ${CMAKE_BINARY_DIR}/qml CACHE STRING "Extra QML import paths for Qt Creator" FORCE)
+set(QT_QML_GENERATE_QMLLS_INI ON)
+
+# Add submodule as subdirectory
 add_subdirectory(external/QmlFlightInstruments_Qt6)
 
 # Directory paths
@@ -21,10 +29,10 @@ set(HEADER_DIR ${CMAKE_CURRENT_SOURCE_DIR}/header)
 set(QML_DIR ${CMAKE_CURRENT_SOURCE_DIR}/qml)
 
 # File list
-set(PROJECT_SOURCES ${SRC_DIR}/main.cpp
-                    ${SRC_DIR}/arinc429.cpp)
+set(PROJECT_SOURCES ${SRC_DIR}/Main.cpp
+                    ${SRC_DIR}/Arinc429.cpp)
 
-set(PROJECT_HEADERS ${HEADER_DIR}/arinc429.h)
+set(PROJECT_HEADERS ${HEADER_DIR}/Arinc429.h)
 
 set(PROJECT_QMLS ${QML_DIR}/Main.qml)
 
