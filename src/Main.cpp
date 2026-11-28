@@ -3,8 +3,7 @@
 #include <QQmlContext>
 #include <QFontDatabase>
 
-#include "PrimaryFlightData.h"
-
+#include "ElectronicFlightInstrumentSystem.h"
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
@@ -14,15 +13,17 @@ int main(int argc, char *argv[])
     QFontDatabase::addApplicationFont(":/Resources/Fonts/Courier Std Bold.otf");
 
 
-    PrimaryFlightData pfd;
+    ElectronicFlightInstrumentSystem efis;
     QQmlApplicationEngine engine;
 
-    engine.rootContext()->setContextProperty("pfd", &pfd);
+    engine.rootContext()->setContextProperty("efis", &efis);
     engine.loadFromModule("arinc429_simulator", "Main");
 
     if (engine.rootObjects().isEmpty()) {
         return -1;
     }
+    efis.getElectronicAttitudeDirectorIndicator()->getAttitudeIndicator()->setPitch(30);
+    efis.getElectronicAttitudeDirectorIndicator()->getAttitudeIndicator()->setRoll(10);
 
     //QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
     //engine.loadFromModule("arinc429_simulator", "Main");
